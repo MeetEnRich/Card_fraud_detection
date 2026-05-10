@@ -1,0 +1,9 @@
+river
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+notebook
+ipykernel
+kafka-python
