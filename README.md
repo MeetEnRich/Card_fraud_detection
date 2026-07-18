@@ -28,6 +28,10 @@ fraud_detection_system/
 ├── notebooks/
 │   └── fraud_detection.ipynb       ← Main notebook (all implementation)
 │
+├── app.py                          ← Real-Time Streamlit Streaming Dashboard
+├── .streamlit/
+│   └── config.toml                 ← Enterprise Dark Mode UI configuration
+│
 ├── src/                            ← Reserved for future modular extensions
 │
 ├── outputs/
@@ -144,6 +148,8 @@ This installs all required libraries. Full version list:
 | seaborn | 0.13.2 | Confusion matrix heatmaps |
 | notebook / ipykernel | Latest | Jupyter environment |
 | kafka-python | 2.3.1 | Streaming demo |
+| streamlit | Latest | Real-Time Interactive Dashboard |
+| altair | Latest | Dynamic dashboard charts |
 
 ---
 
@@ -175,7 +181,27 @@ Navigate to `notebooks/fraud_detection.ipynb` in the browser interface.
 
 ---
 
-## Running the System
+## Running the Real-Time Dashboard (Recommended for Presentation)
+
+The project includes a fully interactive, Enterprise Cybersecurity Dark Mode dashboard built with Streamlit. This dashboard simulates a live transaction feed, piping data through the pre-trained Half-Space Trees model in real-time.
+
+To launch the presentation dashboard:
+1. Ensure your virtual environment is active.
+2. Run the following command in the terminal:
+   ```bash
+   streamlit run app.py
+   ```
+3. A browser window will open automatically at `http://localhost:8501`.
+
+**Dashboard Features:**
+- **Live Risk Distribution:** A real-time Altair scatter plot mapping transaction sequences against anomaly scores, with a dynamically drawn 99.8th percentile threshold line.
+- **Threat Intelligence Feed:** A strictly mathematical alert feed that instantly identifies the principal component (V1-V28) causing the extreme variance for any flagged anomaly.
+- **Silent Warm-up Phase:** The dashboard instantly and invisibly pre-trains on the first 5,000 transactions upon load, ensuring the live stream starts cleanly without a burst of initial false positives.
+- **Static Evaluation Expander:** Instantly access pre-computed static evaluation charts (ROC curves, ADWIN drift detection, and confusion matrices) without leaving the live simulation view.
+
+---
+
+## Running the Core Notebook (Training & Evaluation)
 
 The notebook is organised into **19 cells** that implement the full pipeline in sequence. Run them top to bottom using **Shift + Enter** on each cell.
 

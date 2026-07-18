@@ -7,3 +7,5 @@ seaborn
 notebook
 ipykernel
 kafka-python
+streamlit
+altair
